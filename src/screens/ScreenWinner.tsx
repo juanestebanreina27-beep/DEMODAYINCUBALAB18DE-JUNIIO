@@ -11,7 +11,7 @@ function fireConfettiExplosion() {
   const end = Date.now() + duration;
 
   // UEB brand colors for confetti
-  const colors = ['#F28C0F', '#F27507', '#F25D07', '#037334', '#FFD700', '#FFFFFF'];
+  const colors = ['#4F30BF', '#2D1F8C', '#110E59', '#010B40', '#F2F2F2', '#FFFFFF'];
 
   // Initial big bang from both sides
   confetti({
@@ -249,7 +249,7 @@ export default function ScreenWinner() {
     <section
       className="screen-section flex items-center justify-center relative overflow-hidden"
       id="screen-winner"
-      style={{ background: 'linear-gradient(180deg, #FFFFFF 0%, #FFF8F0 50%, #FFFFFF 100%)' }}
+      style={{ background: 'linear-gradient(180deg, #FFFFFF 0%, #F2F2F2 50%, #FFFFFF 100%)' }}
     >
       {/* Intense glow effects */}
       <motion.div
@@ -430,8 +430,8 @@ export default function ScreenWinner() {
                     style={{
                       fontFamily: 'var(--font-display)',
                       lineHeight: 1,
-                      color: '#F25D07',
-                      textShadow: '0 0 40px rgba(242,93,7,0.4), 0 0 80px rgba(242,93,7,0.2), 0 4px 12px rgba(0,0,0,0.1)',
+                      color: '#4F30BF',
+                      textShadow: '0 0 40px rgba(79,48,191,0.4), 0 0 80px rgba(45,31,140,0.2), 0 4px 12px rgba(0,0,0,0.1)',
                     }}
                   >
                     {countdown}

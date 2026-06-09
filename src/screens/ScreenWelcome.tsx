@@ -65,14 +65,12 @@ export default function ScreenWelcome({ onUnlockScroll }: Props) {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.5 }}
-          className="mt-8 text-6xl md:text-7xl lg:text-8xl font-bold leading-[0.9] tracking-tight text-text-dark"
+          className="mt-8 text-6xl md:text-8xl lg:text-9xl font-bold leading-[0.9] tracking-tight text-text-dark"
           style={{ fontFamily: 'var(--font-display)' }}
         >
-          Proyectos de{' '}
           <span className="bg-gradient-to-r from-orange-primary via-orange-mid to-orange-intense bg-clip-text text-transparent">
-            emprendimiento
-          </span>{' '}
-          UEB
+            INCUBALAB
+          </span>
         </motion.h1>
 
         {/* Subtitle */}

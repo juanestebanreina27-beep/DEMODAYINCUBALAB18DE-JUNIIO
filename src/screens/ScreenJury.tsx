@@ -1,8 +1,9 @@
-import { motion } from 'framer-motion';
-import { JURORS } from '../data/content';
+import { useState } from 'react';
+import { motion, Variants } from 'framer-motion';
+import { JURORS, Juror } from '../data/content';
 import { Award, User } from 'lucide-react';
 
-const cardVariants: any = {
+const cardVariants: Variants = {
   hidden: { opacity: 0, y: 50, scale: 0.95 },
   visible: (i: number) => ({
     opacity: 1,
@@ -12,9 +13,79 @@ const cardVariants: any = {
   }),
 };
 
-export default function ScreenJury() {
+interface JurorCardProps {
+  juror: Juror;
+  index: number;
+  onSelectJuror: (juror: Juror) => void;
+}
+
+function JurorCard({ juror, index, onSelectJuror }: JurorCardProps) {
+  const [hasError, setHasError] = useState(false);
+
   return (
-    <section className="screen-section flex items-center justify-center relative" id="screen-jury" style={{ background: 'linear-gradient(180deg, #F8F9FA 0%, #FFFFFF 50%, #F8F9FA 100%)' }}>
+    <motion.div
+      custom={index}
+      variants={cardVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.3 }}
+      whileHover={{ y: -6, transition: { duration: 0.3 } }}
+      onClick={() => onSelectJuror(juror)}
+      className="glass-strong rounded-xl p-4 md:p-5 xl:p-6 flex flex-col items-center text-center animate-float-slow group cursor-pointer h-full"
+      style={{ animationDelay: `${index * 0.8}s` }}
+    >
+      {/* Photo placeholder */}
+      <div className="w-16 h-16 md:w-20 md:h-20 xl:w-24 xl:h-24 rounded-2xl bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center mb-2 xl:mb-3 overflow-hidden border-2 border-white/60 shadow-md group-hover:shadow-lg group-hover:border-orange-primary/30 transition-all duration-500">
+        {hasError ? (
+          <div className="flex flex-col items-center justify-center w-full h-full text-gray-400">
+            <User size={32} />
+          </div>
+        ) : (
+          <img
+            src={juror.image}
+            alt={juror.name}
+            className="w-full h-full"
+            style={{
+              objectFit: juror.objectFit || 'cover',
+              objectPosition: juror.objectPosition || 'center',
+            }}
+            onError={() => setHasError(true)}
+          />
+        )}
+      </div>
+
+      {/* Name */}
+      <h3 className="text-base md:text-lg xl:text-xl font-bold text-text-dark mb-0.5 tracking-tight">
+        {juror.name}
+      </h3>
+
+      {/* Focus (with vertical alignment container) */}
+      <div className="min-h-[50px] md:min-h-[64px] xl:min-h-[72px] flex items-center justify-center mb-1.5 xl:mb-2">
+        <p className="text-xs md:text-sm xl:text-base font-semibold text-orange-primary leading-snug">
+          {juror.focus}
+        </p>
+      </div>
+
+      {/* Divider */}
+      <div className="w-8 h-0.5 rounded-full bg-gradient-to-r from-orange-primary/30 to-transparent mb-1.5 xl:mb-2" />
+
+      {/* Experience (Complete Info) */}
+      <div className="text-[10px] md:text-xs xl:text-sm text-text-mid leading-relaxed space-y-2 text-center">
+        {juror.experience.split('\n\n').map((paragraph, pIdx) => (
+          <p key={pIdx}>{paragraph}</p>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
+
+interface ScreenJuryProps {
+  onSelectJuror: (juror: Juror) => void;
+}
+
+export default function ScreenJury({ onSelectJuror }: ScreenJuryProps) {
+  return (
+    <section className="screen-section flex items-center justify-center relative" id="screen-jury" style={{ background: 'linear-gradient(180deg, #F2F2F2 0%, #FFFFFF 50%, #F2F2F2 100%)' }}>
       {/* Watermark */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-giant-watermark select-none pointer-events-none">
         JURADOS
@@ -22,7 +93,7 @@ export default function ScreenJury() {
 
       {/* Glow orbs */}
       <div className="absolute bottom-10 left-10 w-80 h-80 rounded-full opacity-20 animate-breathe pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(242,117,7,0.15) 0%, transparent 70%)' }} />
+        style={{ background: 'radial-gradient(circle, rgba(79,48,191,0.15) 0%, transparent 70%)' }} />
 
       <div className="relative z-10 flex flex-col items-center px-6 w-full max-w-7xl 2xl:max-w-[1400px]">
         {/* Header */}
@@ -53,53 +124,12 @@ export default function ScreenJury() {
         {/* Cards grid */}
         <div className={`grid grid-cols-1 gap-3 xl:gap-5 w-full ${JURORS.length === 2 ? 'md:grid-cols-2 max-w-4xl mx-auto' : 'md:grid-cols-3'}`}>
           {JURORS.map((juror, index) => (
-            <motion.div
+            <JurorCard
               key={index}
-              custom={index}
-              variants={cardVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              whileHover={{ y: -6, transition: { duration: 0.3 } }}
-              className="glass-strong rounded-xl p-3 md:p-4 xl:p-6 flex flex-col items-center text-center animate-float-slow group"
-              style={{ animationDelay: `${index * 0.8}s` }}
-            >
-              {/* Photo placeholder */}
-              <div className="w-16 h-16 md:w-20 md:h-20 xl:w-24 xl:h-24 rounded-2xl bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center mb-2 xl:mb-3 overflow-hidden border-2 border-white/60 shadow-md group-hover:shadow-lg group-hover:border-orange-primary/30 transition-all duration-500">
-                <img
-                  src={juror.image}
-                  alt={juror.name}
-                  className="w-full h-full"
-                  style={{
-                    objectFit: juror.objectFit || 'cover',
-                    objectPosition: juror.objectPosition || 'center',
-                  }}
-                  onError={(e) => {
-                    const target = e.target as HTMLImageElement;
-                    target.style.display = 'none';
-                    target.parentElement!.innerHTML = `<div class="flex flex-col items-center justify-center w-full h-full text-gray-400"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>`;
-                  }}
-                />
-              </div>
-
-              {/* Name */}
-              <h3 className="text-base md:text-lg xl:text-xl font-bold text-text-dark mb-0.5 tracking-tight">
-                {juror.name}
-              </h3>
-
-              {/* Focus */}
-              <p className="text-xs md:text-sm xl:text-base font-medium text-orange-primary mb-1.5 xl:mb-2 leading-snug">
-                {juror.focus}
-              </p>
-
-              {/* Divider */}
-              <div className="w-8 h-0.5 rounded-full bg-gradient-to-r from-orange-primary/30 to-transparent mb-1.5 xl:mb-2" />
-
-              {/* Experience */}
-              <p className="text-[10px] md:text-xs xl:text-sm text-text-mid leading-relaxed">
-                {juror.experience}
-              </p>
-            </motion.div>
+              juror={juror}
+              index={index}
+              onSelectJuror={onSelectJuror}
+            />
           ))}
         </div>
       </div>

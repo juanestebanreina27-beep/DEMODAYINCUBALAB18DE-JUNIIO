@@ -14,7 +14,7 @@ const cardVariants: any = {
 
 export default function ScreenHubTeam() {
   return (
-    <section className="screen-section flex items-center justify-center relative" id="screen-hub-team" style={{ background: 'linear-gradient(180deg, #F8F9FA 0%, #FFFFFF 50%, #F8F9FA 100%)' }}>
+    <section className="screen-section flex items-center justify-center relative" id="screen-hub-team" style={{ background: 'linear-gradient(180deg, #F2F2F2 0%, #FFFFFF 50%, #F2F2F2 100%)' }}>
       {/* Watermark */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-giant-watermark select-none pointer-events-none">
         HUB

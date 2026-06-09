@@ -1,22 +1,47 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { motion, useSpring, useTransform, useMotionValue } from 'framer-motion';
-import { Volume2, VolumeX, Moon, Sun } from 'lucide-react';
+import { motion, useSpring, useTransform, useMotionValue, AnimatePresence } from 'framer-motion';
+import { Volume2, VolumeX, Moon, Sun, X, Award } from 'lucide-react';
 import { ambientAudio } from './hooks/useAudioController';
 
 // Screens
 import ScreenWelcome from './screens/ScreenWelcome';
 import ScreenAgenda from './screens/ScreenAgenda';
 import ScreenHubTeam from './screens/ScreenHubTeam';
+import ScreenConference from './screens/ScreenConference';
 import ScreenJury from './screens/ScreenJury';
 import ScreenRules from './screens/ScreenRules';
+import ScreenBreak from './screens/ScreenBreak';
+import ScreenGratitude from './screens/ScreenGratitude';
+import ScreenCertificates from './screens/ScreenCertificates';
 import ScreenWinner from './screens/ScreenWinner';
+import ScreenClosing from './screens/ScreenClosing';
 
 // Template & Data
 import PitchTemplate from './components/PitchTemplate';
-import { PROJECTS } from './data/content';
+import { PROJECTS, Juror } from './data/content';
 
-const FIXED_SCREENS = 5; // Welcome, Agenda, Hub, Jury, Rules
-const TOTAL_SCREENS = FIXED_SCREENS + PROJECTS.length + 1; // +1 for Winner
+const SCREEN_TITLES = [
+  'Bienvenida',
+  'Agenda',
+  'Presentación HUB Emprendimiento',
+  'Conferencia Área de Salud',
+  'Presentación Equipo de Jurados',
+  'Reglas y Criterios',
+  'Pitch: Insulinapro',
+  'Pitch: Vitalys',
+  'Pitch: Cliniwise',
+  'Pitch: Colombia Biomedical',
+  'Break',
+  'Pitch: Gooduty',
+  'Pitch: Kumpels',
+  'Pitch: Universo Fractal',
+  'Pitch: Stratia By Hidra Tech',
+  'Palabras de Agradecimiento',
+  'Entrega de Certificados',
+  'Proyecto Ganador',
+  'Cierre'
+];
+const TOTAL_SCREENS = SCREEN_TITLES.length;
 const SCROLL_SENSITIVITY = 1.2;
 
 export default function App() {
@@ -25,6 +50,12 @@ export default function App() {
   const [isAmbientMuted, setIsAmbientMuted] = useState(false);
   const [isCinemaMode, setIsCinemaMode] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const [selectedJuror, setSelectedJuror] = useState<Juror | null>(null);
+  const [modalImageError, setModalImageError] = useState(false);
+
+  useEffect(() => {
+    setModalImageError(false);
+  }, [selectedJuror]);
 
   // Motion values for smooth horizontal scrolling
   const scrollProgress = useMotionValue(0);
@@ -205,7 +236,7 @@ export default function App() {
                 ? 'bg-orange-primary scale-125 shadow-md shadow-orange-primary/30'
                 : 'bg-gray-300/50 hover:bg-gray-400/70'
             }`}
-            title={`Pantalla ${i + 1}`}
+            title={SCREEN_TITLES[i] || `Pantalla ${i + 1}`}
           />
         ))}
       </div>
@@ -224,20 +255,112 @@ export default function App() {
         {/* Screen 3: HUB Entrepreneurship Team */}
         <ScreenHubTeam />
 
-        {/* Screen 4: Jury */}
-        <ScreenJury />
+        {/* Screen 4: Conferencia Área de Salud */}
+        <ScreenConference />
 
-        {/* Screen 5: Rules & Criteria */}
+        {/* Screen 5: Jury */}
+        <ScreenJury onSelectJuror={setSelectedJuror} />
+
+        {/* Screen 6: Rules & Criteria */}
         <ScreenRules />
 
-        {/* Screens 6 to N: Pitch projects */}
-        {PROJECTS.map((project, i) => (
-          <PitchTemplate key={project.id} project={project} screenIndex={i + FIXED_SCREENS + 1} />
+        {/* Screens 7 to 10: Pitch Ronda 1 */}
+        {PROJECTS.slice(0, 4).map((project, i) => (
+          <PitchTemplate key={project.id} project={project} screenIndex={i + 6} />
         ))}
 
-        {/* Last Screen: Winner */}
+        {/* Screen 11: Break */}
+        <ScreenBreak />
+
+        {/* Screens 12 to 14: Pitch Ronda 2 */}
+        {PROJECTS.slice(4).map((project, i) => (
+          <PitchTemplate key={project.id} project={project} screenIndex={i + 11} />
+        ))}
+
+        {/* Screen 15: Palabras de Agradecimiento */}
+        <ScreenGratitude />
+
+        {/* Screen 16: Entrega de Certificados */}
+        <ScreenCertificates />
+
+        {/* Screen 17: Winner */}
         <ScreenWinner />
+
+        {/* Screen 18: Cierre */}
+        <ScreenClosing />
       </motion.div>
+
+      {/* Juror Detail Modal */}
+      <AnimatePresence>
+        {selectedJuror && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/40 backdrop-blur-md"
+            onClick={() => setSelectedJuror(null)}
+          >
+            <motion.div
+              initial={{ scale: 0.9, y: 20 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.9, y: 20 }}
+              transition={{ type: 'spring', damping: 25, stiffness: 180 }}
+              className="glass-strong rounded-3xl w-full max-w-4xl max-h-[85vh] overflow-y-auto p-6 md:p-10 flex flex-col md:flex-row gap-8 relative border border-white/60 shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Close button */}
+              <button
+                onClick={() => setSelectedJuror(null)}
+                className="absolute top-4 right-4 p-2 rounded-full glass hover:bg-orange-primary/10 hover:text-orange-primary text-text-mid transition-all z-10"
+              >
+                <X size={20} />
+              </button>
+
+              {/* Left Column: Image */}
+              <div className="flex-1 min-w-[240px] flex flex-col items-center justify-center">
+                <div className="w-48 h-48 md:w-64 md:h-64 rounded-2xl bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center overflow-hidden border-4 border-white shadow-xl">
+                  {modalImageError ? (
+                    <div className="flex flex-col items-center justify-center w-full h-full text-gray-400">
+                      <Award size={64} className="text-orange-primary" />
+                    </div>
+                  ) : (
+                    <img
+                      src={selectedJuror.image}
+                      alt={selectedJuror.name}
+                      className="w-full h-full object-cover"
+                      onError={() => setModalImageError(true)}
+                    />
+                  )}
+                </div>
+              </div>
+
+              {/* Right Column: Profile details */}
+              <div className="flex-[1.5] flex flex-col justify-center text-left">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-primary/10 border border-orange-primary/20 text-xs font-semibold text-orange-primary uppercase tracking-widest mb-3 self-start">
+                  <Award size={12} />
+                  Perfil del Jurado
+                </span>
+                
+                <h3 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-text-dark mb-1 tracking-tight" style={{ fontFamily: 'var(--font-display)' }}>
+                  {selectedJuror.name}
+                </h3>
+                
+                <p className="text-sm md:text-base font-semibold text-orange-primary mb-4">
+                  {selectedJuror.fullTitle || selectedJuror.focus}
+                </p>
+                
+                <div className="w-16 h-1 rounded-full bg-gradient-to-r from-orange-primary to-orange-mid mb-6" />
+                
+                <div className="text-xs md:text-sm text-text-mid leading-relaxed space-y-4 max-h-[40vh] overflow-y-auto pr-2">
+                  {(selectedJuror.detailedBio || selectedJuror.experience).split('\n\n').map((paragraph, pIdx) => (
+                    <p key={pIdx}>{paragraph}</p>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

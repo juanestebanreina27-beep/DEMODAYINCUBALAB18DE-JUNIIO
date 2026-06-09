@@ -6,16 +6,16 @@
    ============================================ */
 
 @theme {
-  --color-orange-primary: #F28C0F;
-  --color-orange-mid: #F27507;
-  --color-orange-intense: #F25D07;
+  --color-orange-primary: #4F30BF;
+  --color-orange-mid: #2D1F8C;
+  --color-orange-intense: #110E59;
   --color-green-ueb: #037334;
   --color-bg-snow: #FFFFFF;
-  --color-bg-soft: #F8F9FA;
-  --color-bg-muted: #F3F4F6;
-  --color-text-dark: #1A1A1A;
-  --color-text-mid: #4B5563;
-  --color-text-light: #9CA3AF;
+  --color-bg-soft: #F2F2F2;
+  --color-bg-muted: #E5E7EB;
+  --color-text-dark: #010B40;
+  --color-text-mid: #2D1F8C;
+  --color-text-light: #4F30BF;
 
   --font-display: 'Anton', sans-serif;
   --font-body: 'Inter', sans-serif;
@@ -70,11 +70,11 @@ html, body, #root {
 }
 
 .glass-orange {
-  background: rgba(242, 140, 15, 0.08);
+  background: rgba(79, 48, 191, 0.08);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(242, 140, 15, 0.2);
-  box-shadow: 0 8px 32px rgba(242, 93, 7, 0.08);
+  border: 1px solid rgba(79, 48, 191, 0.2);
+  box-shadow: 0 8px 32px rgba(45, 31, 140, 0.08);
 }
 
 /* ============================================
@@ -83,10 +83,10 @@ html, body, #root {
 
 .gradient-mesh-hero {
   background:
-    radial-gradient(ellipse 80% 60% at 20% 80%, rgba(242, 140, 15, 0.08) 0%, transparent 70%),
-    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(242, 117, 7, 0.06) 0%, transparent 70%),
-    radial-gradient(ellipse 100% 80% at 50% 50%, rgba(242, 93, 7, 0.03) 0%, transparent 80%),
-    linear-gradient(180deg, #FFFFFF 0%, #F8F9FA 100%);
+    radial-gradient(ellipse 80% 60% at 20% 80%, rgba(79, 48, 191, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(45, 31, 140, 0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 100% 80% at 50% 50%, rgba(17, 14, 89, 0.03) 0%, transparent 80%),
+    linear-gradient(180deg, #FFFFFF 0%, #F2F2F2 100%);
   animation: meshShift 12s ease-in-out infinite;
 }
 
@@ -101,15 +101,15 @@ html, body, #root {
    ============================================ */
 
 .glow-orange {
-  box-shadow: 0 0 30px rgba(242, 93, 7, 0.25), 0 0 60px rgba(242, 140, 15, 0.15);
+  box-shadow: 0 0 30px rgba(79, 48, 191, 0.25), 0 0 60px rgba(45, 31, 140, 0.15);
 }
 
 .glow-orange-intense {
-  box-shadow: 0 0 40px rgba(242, 93, 7, 0.4), 0 0 80px rgba(242, 140, 15, 0.25), 0 0 120px rgba(242, 93, 7, 0.1);
+  box-shadow: 0 0 40px rgba(79, 48, 191, 0.4), 0 0 80px rgba(45, 31, 140, 0.25), 0 0 120px rgba(17, 14, 89, 0.1);
 }
 
 .glow-text-orange {
-  text-shadow: 0 0 20px rgba(242, 93, 7, 0.4), 0 0 40px rgba(242, 140, 15, 0.2);
+  text-shadow: 0 0 20px rgba(79, 48, 191, 0.4), 0 0 40px rgba(45, 31, 140, 0.2);
 }
 
 /* ============================================
@@ -143,10 +143,10 @@ html, body, #root {
 
 @keyframes pulseGlow {
   0%, 100% {
-    box-shadow: 0 0 20px rgba(242, 93, 7, 0.3), 0 0 40px rgba(242, 93, 7, 0.1);
+    box-shadow: 0 0 20px rgba(79, 48, 191, 0.3), 0 0 40px rgba(79, 48, 191, 0.1);
   }
   50% {
-    box-shadow: 0 0 40px rgba(242, 93, 7, 0.6), 0 0 80px rgba(242, 93, 7, 0.3), 0 0 120px rgba(242, 93, 7, 0.1);
+    box-shadow: 0 0 40px rgba(79, 48, 191, 0.6), 0 0 80px rgba(45, 31, 140, 0.3), 0 0 120px rgba(79, 48, 191, 0.1);
   }
 }
 
@@ -222,7 +222,7 @@ html, body, #root {
 }
 
 .animate-shimmer {
-  background: linear-gradient(90deg, transparent 0%, rgba(242, 140, 15, 0.1) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(79, 48, 191, 0.1) 50%, transparent 100%);
   background-size: 200% 100%;
   animation: shimmer 3s linear infinite;
 }
@@ -243,12 +243,12 @@ html, body, #root {
    CINEMA MODE / DARK MODE
    ============================================ */
 .cinema-mode {
-  background-color: #0F172A !important;
+  background-color: #010B40 !important;
   color: #F8FAFC;
 }
 
 .cinema-mode .screen-section {
-  background: #0F172A !important;
+  background: #010B40 !important;
 }
 
 .cinema-mode .text-text-dark {
@@ -260,28 +260,28 @@ html, body, #root {
 }
 
 .cinema-mode .glass {
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(1, 11, 64, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
 .cinema-mode .glass-strong {
-  background: rgba(15, 23, 42, 0.8);
+  background: rgba(1, 11, 64, 0.8);
   border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
 }
 
 .cinema-mode .bg-white {
-  background-color: rgba(30, 41, 59, 0.9) !important;
+  background-color: rgba(17, 14, 89, 0.9) !important;
 }
 
 /* Adjust gradients for cinema mode */
 .cinema-mode .gradient-mesh-hero {
   background:
-    radial-gradient(ellipse 80% 60% at 20% 80%, rgba(242, 140, 15, 0.15) 0%, transparent 70%),
-    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(3, 115, 52, 0.15) 0%, transparent 70%),
-    radial-gradient(ellipse 100% 80% at 50% 50%, rgba(242, 93, 7, 0.08) 0%, transparent 80%),
-    linear-gradient(180deg, #0F172A 0%, #1E293B 100%) !important;
+    radial-gradient(ellipse 80% 60% at 20% 80%, rgba(79, 48, 191, 0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(45, 31, 140, 0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 100% 80% at 50% 50%, rgba(17, 14, 89, 0.08) 0%, transparent 80%),
+    linear-gradient(180deg, #010B40 0%, #110E59 100%) !important;
 }
 
 .cinema-mode .text-giant-watermark,

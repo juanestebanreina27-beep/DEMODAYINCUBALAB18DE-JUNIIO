@@ -30,7 +30,7 @@ const criteriaVariants: any = {
 
 export default function ScreenRules() {
   return (
-    <section className="screen-section flex items-center justify-center relative" id="screen-rules" style={{ background: 'linear-gradient(135deg, #FFFFFF 0%, #F8F9FA 100%)' }}>
+    <section className="screen-section flex items-center justify-center relative" id="screen-rules" style={{ background: 'linear-gradient(135deg, #FFFFFF 0%, #F2F2F2 100%)' }}>
       {/* Watermark */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-giant-watermark select-none pointer-events-none">
         REGLAS
@@ -140,7 +140,7 @@ export default function ScreenRules() {
                   <motion.div
                     className="h-full rounded-full"
                     style={{
-                      background: `linear-gradient(90deg, #F28C0F, #F27507, #F25D07)`,
+                      background: `linear-gradient(90deg, var(--color-orange-primary), var(--color-orange-mid), var(--color-orange-intense))`,
                     }}
                     initial={{ width: '0%' }}
                     whileInView={{ width: '100%' }}

@@ -19,7 +19,7 @@ const itemVariant: any = {
 
 export default function ScreenAgenda() {
   return (
-    <section className="screen-section flex items-center justify-center relative" id="screen-agenda" style={{ background: 'linear-gradient(135deg, #FFFFFF 0%, #F8F9FA 50%, #F3F4F6 100%)' }}>
+    <section className="screen-section flex items-center justify-center relative" id="screen-agenda" style={{ background: 'linear-gradient(135deg, #FFFFFF 0%, #F2F2F2 50%, #E6EDF5 100%)' }}>
       {/* Giant watermark */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-giant-watermark select-none pointer-events-none">
         AGENDA
@@ -30,7 +30,7 @@ export default function ScreenAgenda() {
         style={{ background: 'radial-gradient(circle, rgba(242,140,15,0.1) 0%, transparent 70%)' }}
       />
 
-      <div className="relative z-10 flex flex-col items-center px-8 max-w-2xl w-full">
+      <div className="relative z-10 flex flex-col items-center px-8 max-w-4xl xl:max-w-5xl w-full">
         {/* Section badge */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -63,17 +63,17 @@ export default function ScreenAgenda() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.3 }}
-          className="w-full space-y-1.5 md:space-y-2"
+          className="w-full grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-3 xl:gap-4 max-w-4xl"
         >
           {AGENDA_ITEMS.map((item, index) => (
             <motion.div
               key={index}
               variants={itemVariant}
-              whileHover={{ x: 8, transition: { duration: 0.2 } }}
-              className="group flex items-center gap-2 p-2.5 md:p-3 rounded-xl glass hover:glass-orange cursor-default transition-all duration-300"
+              whileHover={{ x: 6, transition: { duration: 0.2 } }}
+              className="group flex items-center gap-2.5 p-2 rounded-xl glass hover:glass-orange cursor-default transition-all duration-300"
             >
               {/* Number circle */}
-              <div className="flex-shrink-0 w-7 h-7 md:w-8 md:h-8 rounded-full bg-gradient-to-br from-orange-primary to-orange-mid flex items-center justify-center text-white text-[10px] md:text-xs font-bold shadow-md shadow-orange-primary/20">
+              <div className="flex-shrink-0 w-7 h-7 rounded-full bg-gradient-to-br from-orange-primary to-orange-mid flex items-center justify-center text-white text-[10px] md:text-xs font-bold shadow-md shadow-orange-primary/20">
                 {index + 1}
               </div>
 
@@ -83,7 +83,7 @@ export default function ScreenAgenda() {
               </span>
 
               {/* Arrow */}
-              <ChevronRight size={18} className="text-text-light group-hover:text-orange-primary transition-colors" />
+              <ChevronRight size={14} className="text-text-light group-hover:text-orange-primary transition-colors" />
             </motion.div>
           ))}
         </motion.div>
